@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стратегии поиска / MultiHop GraphRAG</title>
+<link rel="stylesheet" href="/static/style.css">
+<header class="page-header"><div><small>MLOPS / MULTIHOPRAG / QDRANT</small><h1>Стратегии поиска</h1></div><nav aria-label="Разделы"><a href="/">Приложение</a><a href="/report">Отчёт</a></nav></header>
+<p class="intro">Полная сетка экспериментов. В приложении оставлены четыре варианта для сравнения. Все конфигурации доступны через API и CLI.</p>
+<section><h2>Как читать параметры</h2><p class="help">RRF объединяет ранги векторов и BM25. Вес графа добавляет баллы сущностей, вес изданий учитывает источник. Сохранение первых позиций ограничивает перестановки. Бюджет контекста измерен cl100k_base, фактический расход Bonsai приведён в отчёте.</p><p class="help">В итоговой стратегии граф связывает сущности и издания вопроса со статьями. Контроль с метаданными использует те же издания без графа. По dev выбран graph-source-pruned на 900 токенов. В приложении используется graph-source на 1800 токенов.</p><p id="catalog-status" role="status" class="status"></p></section>
+<div id="catalog"></div>
+<script type="module" src="/static/strategies.js"></script>
+</html>

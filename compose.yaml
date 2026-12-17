@@ -1,0 +1,33 @@
+name: multihop-graphrag
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.16.2
+    ports:
+      - 127.0.0.1:6333:6333
+    volumes:
+      - ./data/qdrant:/qdrant/storage
+    mem_limit: 768m
+    cpus: 2.0
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '2'
+  api:
+    profiles: [app]
+    build: .
+    ports:
+      - 127.0.0.1:8010:8010
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      AGENT__API_KEY: ${AGENT__API_KEY:-}
+      AGENT__BASE_URL: ${AGENT__BASE_URL:-https://ftii.llm.actcognitive.org/v1}
+      AGENT__MODEL: ${AGENT__MODEL:-bonsai2-27b}
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./reports:/app/reports
+    mem_limit: 2g
+    cpus: 2.0
+    depends_on: [qdrant]
