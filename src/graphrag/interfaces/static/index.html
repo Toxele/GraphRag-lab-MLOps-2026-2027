@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MultiHop GraphRAG</title>
+<link rel="stylesheet" href="/static/style.css">
+<header class="page-header">
+  <div><small>MLOPS / MULTIHOPRAG / QDRANT</small><h1>MultiHop GraphRAG</h1></div>
+  <nav aria-label="Разделы"><a href="/strategies">Все стратегии</a><a href="/report">Отчёт</a></nav>
+</header>
+<p class="intro">Поиск по 609 статьям. Сравните выдачу, откройте источники и получите ответ Bonsai по найденным фрагментам.</p>
+<section>
+  <div class="section-header"><h2>Вопрос к корпусу</h2><span class="muted">Поиск документов не вызывает LLM</span></div>
+  <div id="examples" class="examples" aria-label="Примеры вопросов"></div>
+  <label for="strategy">Стратегия</label>
+  <select id="strategy" aria-describedby="strategy-help"></select>
+  <p id="strategy-help" class="help"></p>
+  <label for="query">Вопрос на английском</label>
+  <textarea id="query" rows="4" placeholder="Введите вопрос по корпусу"></textarea>
+  <div class="row"><button id="search" class="secondary">Найти документы</button><button id="ask" class="primary">Ответить через Bonsai</button></div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+</section>
+<section id="results" hidden>
+  <div class="section-header"><h2>Результат</h2><span id="result-strategy" class="badge"></span></div>
+  <p id="result-query" class="muted"></p>
+  <div id="answer" class="answer"></div>
+  <div id="usage" class="usage"></div>
+  <details id="context-details"><summary>Контекст модели</summary><pre id="context"></pre></details>
+  <h3>Документы и связи</h3><div id="hits"></div>
+</section>
+<section>
+  <div class="section-header"><h2>Граф сущностей</h2><a href="/api/v1/graph/download">Скачать полный GraphML</a></div>
+  <p id="manifest" class="muted"></p>
+  <p class="help">MENTIONS: статья упоминает сущность. CO_OCCURS: две сущности встретились в одном предложении. Совместное упоминание не задаёт причинную связь. Типы сущностей присвоены spaCy и могут содержать ошибки.</p>
+  <div class="row graph-controls"><label for="entity">Сущность</label><input id="entity" value="OpenAI" maxlength="100"><button id="focus">Показать окрестность</button><button id="overview" class="secondary">Общий фрагмент</button></div>
+  <p id="graph-status" class="status" role="status" aria-live="polite"></p>
+  <div class="graph-legend" aria-label="Легенда графа"><span class="article-key">Статьи</span><span class="org-key">ORG (spaCy)</span><span class="person-key">PERSON (spaCy)</span><span class="entity-key">Другие метки spaCy</span></div>
+  <p class="edge-legend"><span>Стрелка: MENTIONS</span><span class="co-occurs">Пунктир: CO_OCCURS</span></p>
+  <div id="graph" class="graph-scroll" aria-label="Интерактивный фрагмент графа"></div>
+  <div id="node-details" class="node-details" hidden></div>
+  <div class="section-header relation-heading"><h3 id="relations-title">Связи фрагмента</h3><button id="reset-node" class="secondary" hidden>Сбросить выбор</button></div>
+  <div id="edges" class="relations"></div>
+</section>
+<script type="module" src="/static/app.js"></script>
+</html>

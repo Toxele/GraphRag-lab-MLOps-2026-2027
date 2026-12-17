@@ -1,0 +1,8 @@
+.git
+.idea
+.venv
+.env*
+data
+artifacts
+reports
+tests
